@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Letter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="message-page">
+
+
+<header>💌 My Letter 💌</header>
+
+<div class="letter">
+    <p id="typewriter"></p>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="Dhago Se Bandha Rishta.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+window.addEventListener('load', () => {
+    let music = document.getElementById('bgMusic');
+    music.play().catch(() => {
+        document.body.addEventListener('click', () => {
+            music.play();
+        }, { once: true });
+    });
+});
+</script>
+
+<button class="btn" onclick="toggleMusic()">🔇/🔊 Music</button>
+ <!-- Glowing Reply Button -->
+  <a href="reply.html" class="reply-btn">Reply 💌</a>
+</section>
+
+<style>
+/* Navigation styles (same across all pages) */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+}
+nav a {
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+nav a:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* Letter Section */
+.letter-section {
+  text-align: center;
+  color: white;
+  padding: 50px;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* Glowing Reply Button */
+.reply-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  background: #ff4081;
+  border-radius: 30px;
+  text-decoration: none;
+  box-shadow: 0 0 10px #ff4081, 0 0 20px #ff4081;
+  animation: glow 1.5s infinite alternate;
+  transition: 0.3s;
+}
+.reply-btn:hover {
+  transform: scale(1.1);
+}
+@keyframes glow {
+  from { box-shadow: 0 0 10px #ff4081; }
+  to { box-shadow: 0 0 25px #ff80ab; }
+}
+</style>
+
+<canvas id="petals"></canvas>
+<script src="script.js"></script>
+<script>
+let text = "भाऊ-बहिणीचं नातं म्हणजे आयुष्यभराचं नातं.एकमेकांच्या आनंदात हसू, दुःखात अश्रू,आणि प्रत्येक क्षणी सोबत देणारी आपुलकी.या राखीपौर्णिमेला तुझ्या मनातलं हसू कायम असू देआणि आपल्या नात्याची गाठ अजून घट्ट होऊ दे.रक्षाबंधनाच्या हार्दिक शुभेच्छा!";
+let i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typewriter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+    }
+}
+typeWriter();
+
+function toggleMusic(){
+    let music = document.getElementById("bg-music");
+    if(music.paused) music.play(); else music.pause();
+}
+</script>
+
+
+</body>
+</html>

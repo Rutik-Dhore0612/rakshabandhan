@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reply to Rutik</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255, 182, 193, 0.8);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    h2 {
+      color: white;
+      text-shadow: 0 0 5px #fff, 0 0 10px pink, 0 0 15px deeppink;
+      margin-bottom: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      border: 2px solid pink;
+      box-shadow: 0 0 15px pink, 0 0 25px hotpink;
+    }
+
+    button {
+      background: linear-gradient(90deg, hotpink, deeppink);
+      color: white;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 0 10px pink;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      box-shadow: 0 0 20px hotpink, 0 0 30px deeppink;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Send Your Reply 💌</h2>
+    <form action="https://formspree.io/f/movwgobk" method="POST" onsubmit="sendAlert()">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <textarea name="message" placeholder="Your Message" rows="4" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    function sendAlert() {
+      alert("Your message has been sent! ❤️");
+    }
+  </script>
+</body>
+</html>
